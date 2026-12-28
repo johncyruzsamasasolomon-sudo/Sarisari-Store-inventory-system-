@@ -21,6 +21,23 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.36 virtualenv
 
+      - name: Fix sdkmanager path
+        run: |
+          sudo mkdir -p /usr/local/lib/android/sdk/tools/bin
+          cat > /tmp/sdkmanager <<'EOF'
+          #!/bin/bash
+          for a in "$@"; do
+            case "$a" in
+              build-tools\;*rc*)
+                exec /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager --sdk_root=/usr/local/lib/android/sdk "build-tools;34.0.0"
+                ;;
+            esac
+          done
+          exec /usr/local/lib/android/sdk/cmdline-tools/latest/bin/sdkmanager "$@"
+          EOF
+          sudo cp /tmp/sdkmanager /usr/local/lib/android/sdk/tools/bin/sdkmanager
+          sudo chmod +x /usr/local/lib/android/sdk/tools/bin/sdkmanager
+
       - name: Build APK
         run: buildozer android debug
 
