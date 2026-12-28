@@ -10,7 +10,9 @@ orientation = portrait,landscape
 fullscreen = 0
 android.permissions = POST_NOTIFICATIONS
 android.api = 34
-android.build_tools_version = 34.0.0
+android.sdk_path = /usr/local/lib/android/sdk
+android.skip_update = True
+android.accept_sdk_license = True
 android.minapi = 24
 android.archs = arm64-v8a
 
